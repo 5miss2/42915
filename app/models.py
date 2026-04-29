@@ -51,6 +51,7 @@ class Course(db.Model):
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
     enrollments = db.relationship('Enrollment', backref='course', lazy='dynamic')
+    feedbacks = db.relationship('Feedback', backref='course', lazy='dynamic')
     
     def to_dict(self):
         teacher_name = None
